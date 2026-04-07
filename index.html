@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A Piece of Cake</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <img src="logo.png" alt="A Piece of Cake Logo" />
+    <h1>A Piece of Cake</h1>
+    <p>Sweet treats made with love!</p>
+  </header>
+
+  <!-- MAIN CONTAINER -->
+  <div class="container">
+    <h2>Our Cakes</h2>
+    <div class="cake-grid">
+
+      <!-- Cake Cards -->
+      <div class="cake-card" onclick="openModal('Single Tier Cake','A simple, elegant cake perfect for any occasion.')">
+        <img src="cake1.jpg" />
+        <h3>Single Tier Cake</h3>
+      </div>
+
+      <div class="cake-card" onclick="openModal('Two Tier Cake','Double the fun! Perfect for birthdays and celebrations.')">
+        <img src="cake2.jpg" />
+        <h3>Two Tier Cake</h3>
+      </div>
+
+      <div class="cake-card" onclick="openModal('Fondant Cake','Smooth fondant finish for stylish designs.')">
+        <img src="cake3.jpg" />
+        <h3>Fondant Cake</h3>
+      </div>
+
+      <div class="cake-card" onclick="openModal('Customised Cake','Completely personalized to your taste and design.')">
+        <img src="cake4.jpg" />
+        <h3>Customised Cake</h3>
+      </div>
+
+      <div class="cake-card" onclick="openModal('Christmas Plum Cake','Traditional plum cake with festive spices.')">
+        <img src="cake5.jpg" />
+        <h3>Christmas Plum Cake</h3>
+      </div>
+
+      <div class="cake-card" onclick="openModal('Cakepops','Bite-sized treats full of flavor.')">
+        <img src="cake6.jpg" />
+        <h3>Cakepops</h3>
+      </div>
+
+      <div class="cake-card" onclick="openModal('Cakesicles','Fun frozen treats on a stick.')">
+        <img src="cake7.jpg" />
+        <h3>Cakesicles</h3>
+      </div>
+
+      <div class="cake-card" onclick="openModal('Cupcakes','Mini cakes perfect for gifting.')">
+        <img src="cake8.jpg" />
+        <h3>Cupcakes</h3>
+      </div>
+
+      <div class="cake-card" onclick="openModal('Cake Jars','Delicious cakes served in jars.')">
+        <img src="cake9.jpg" />
+        <h3>Cake Jars</h3>
+      </div>
+
+      <div class="cake-card" onclick="openModal('Cone Cake','Fun cone-shaped cakes loved by kids.')">
+        <img src="cake10.jpg" />
+        <h3>Cone Cake</h3>
+      </div>
+
+      <div class="cake-card" onclick="openModal('Classics','Traditional favorites like Black Forest, Red Velvet, Coffee Cake.')">
+        <img src="cake11.jpg" />
+        <h3>Classics</h3>
+      </div>
+
+      <div class="cake-card" onclick="openModal('Indian Cakes','Flavors like Rasmalai Cake, Gulab Jamun Cake, and more.')">
+        <img src="cake12.jpg" />
+        <h3>Indian Cakes</h3>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- MODAL -->
+  <div class="modal" id="cakeModal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal()">×</span>
+      <h2 id="cakeTitle"></h2>
+      <p id="cakeDesc"></p>
+
+      <!-- Flavors for normal cakes -->
+      <div id="flavorSection">
+        <label>Flavor</label>
+        <select id="flavorList">
+          <option>Blueberry</option>
+          <option>Strawberry</option>
+          <option>Pineapple</option>
+          <option>Mixed Fruit</option>
+          <option>Butterscotch</option>
+          <option>Cookies & Cream</option>
+          <option>Rose</option>
+          <option>Mango</option>
+          <option>Coconut</option>
+          <option>Cotton Candy</option>
+          <option>Dulce de Leche</option>
+          <option>Chocolate Nutella</option>
+          <option>Banana</option>
+          <option>Lotus Biscoff</option>
+        </select>
+      </div>
+
+      <!-- Classic cakes dropdown -->
+      <div id="classicsSection" style="display:none;">
+        <label>Classic Cakes</label>
+        <select>
+          <option>Black Forest</option>
+          <option>Red Velvet</option>
+          <option>Coffee Cake</option>
+        </select>
+      </div>
+
+      <!-- Indian cakes dropdown -->
+      <div id="indianSection" style="display:none;">
+        <label>Indian Cakes</label>
+        <select>
+          <option>Rasmalai Cake</option>
+          <option>Gulab Jamun Cake</option>
+          <option>Kaju Katli Cake</option>
+        </select>
+      </div>
+
+      <!-- Egg / Eggless for all cakes -->
+      <label>Egg / Eggless</label>
+      <select>
+        <option>Egg</option>
+        <option>Eggless</option>
+      </select>
+
+      <!-- Plum cake alcohol option -->
+      <div id="plumOptions" style="display:none;">
+        <label>Alcohol Options</label>
+        <select>
+          <option>With Alcohol</option>
+          <option>Without Alcohol</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>Email: info@example.com | Phone: +1234567890</p>
+    <p>&copy; 2026 A Piece of Cake</p>
+  </footer>
+
+  <script>
+    function openModal(cakeName, cakeDesc) {
+      document.getElementById('cakeModal').style.display = 'flex';
+      document.getElementById('cakeTitle').innerText = cakeName;
+      document.getElementById('cakeDesc').innerText = cakeDesc;
+
+      if(cakeName === 'Classics') {
+        document.getElementById('flavorSection').style.display = 'none';
+        document.getElementById('classicsSection').style.display = 'block';
+        document.getElementById('indianSection').style.display = 'none';
+        document.getElementById('plumOptions').style.display = 'none';
+      }
+      else if(cakeName === 'Indian Cakes') {
+        document.getElementById('flavorSection').style.display = 'none';
+        document.getElementById('classicsSection').style.display = 'none';
+        document.getElementById('indianSection').style.display = 'block';
+        document.getElementById('plumOptions').style.display = 'none';
+      }
+      else if(cakeName === 'Christmas Plum Cake') {
+        document.getElementById('flavorSection').style.display = 'none';
+        document.getElementById('classicsSection').style.display = 'none';
+        document.getElementById('indianSection').style.display = 'none';
+        document.getElementById('plumOptions').style.display = 'block';
+      }
+      else {
+        document.getElementById('flavorSection').style.display = 'block';
+        document.getElementById('classicsSection').style.display = 'none';
+        document.getElementById('indianSection').style.display = 'none';
+        document.getElementById('plumOptions').style.display = 'none';
+      }
+    }
+
+    function closeModal() {
+      document.getElementById('cakeModal').style.display = 'none';
+    }
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,117 @@
+body {
+  font-family: 'Arial', sans-serif;
+  margin: 0;
+  background: #f7f5ff;
+  color: #444;
+}
+
+header {
+  text-align: center;
+  padding: 25px 10px;
+  background: #fff;
+  box-shadow: 0 3px 8px #ccc;
+}
+
+header img {
+  width: 120px;
+}
+
+h1 {
+  font-family: 'Baloo 2', cursive;
+  color: #6a4bf4;
+  margin: 10px 0 5px;
+}
+
+header p {
+  color: #7a68f0;
+  margin: 0;
+}
+
+.container {
+  max-width: 1100px;
+  margin: auto;
+  padding: 20px;
+}
+
+h2 {
+  color: #5a4ae8;
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.cake-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+}
+
+.cake-card {
+  background: #fff;
+  border-radius: 15px;
+  padding: 15px;
+  box-shadow: 0 4px 12px #ccc;
+  transition: 0.3s;
+  cursor: pointer;
+  text-align: center;
+}
+
+.cake-card:hover {
+  transform: scale(1.05);
+}
+
+.cake-card img {
+  width: 100%;
+  border-radius: 15px;
+  height: 180px;
+  object-fit: cover;
+}
+
+.modal {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(106, 75, 244, 0.5);
+  justify-content: center;
+  align-items: center;
+  z-index: 100;
+}
+
+.modal-content {
+  background: #fff;
+  padding: 25px;
+  border-radius: 15px;
+  width: 90%;
+  max-width: 400px;
+}
+
+label {
+  display: block;
+  margin: 10px 0 5px;
+  color: #6a4bf4;
+}
+
+select {
+  width: 100%;
+  padding: 8px;
+  border-radius: 5px;
+  border: 1px solid #aaa;
+}
+
+.close {
+  float: right;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 20px;
+}
+
+footer {
+  text-align: center;
+  padding: 20px;
+  background: #6a4bf4;
+  color: white;
+  margin-top: 50px;
+  font-size: 14px;
+}
